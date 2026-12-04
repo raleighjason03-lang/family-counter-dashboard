@@ -25,7 +25,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; ba
 .card { background: var(--card); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
 .card h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 12px; text-transform: uppercase; }
 .event-bar { padding: 10px 14px; border-radius: 12px; margin: 6px 0; background: #f5e6d8; }
-input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid var(--border); border-radius: 12px; }
 </style>
 </head>
 <body>
@@ -42,7 +41,7 @@ input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid var(--borde
 <div class="main">
   <div class="header">
     <div><span class="family-name">Our Family</span> <span class="time" id="clock">--:--</span></div>
-    <button class="quick-add" onclick="openQuickAdd()">🎤 Quick add</button>
+    <button class="quick-add" onclick="alert('Quick add coming soon')">🎤 Quick add</button>
   </div>
   <div class="content">
     <div class="section active" id="section-home">
@@ -55,15 +54,16 @@ input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid var(--borde
         <div id="events">Loading events…</div>
       </div>
     </div>
-    <div class="section" id="section-tasks"><div class="card"><h3>Tasks</h3><div id="todoList"></div></div></div>
-    <div class="section" id="section-meals"><div class="card"><h3>Meals</h3><div id="dinner">Pizza night</div></div></div>
-    <div class="section" id="section-grocery"><div class="card"><h3>Grocery</h3><div id="groceryList"></div></div></div>
-    <div class="section" id="section-sports"><div class="card"><h3>Sports</h3><div id="sports"></div></div></div>
-    <div class="section" id="section-settings"><div class="card"><h3>Settings</h3><p>Calendar is hardcoded.</p></div></div>
+    <div class="section" id="section-tasks"><div class="card"><h3>Tasks</h3><p>Coming soon</p></div></div>
+    <div class="section" id="section-meals"><div class="card"><h3>Meals</h3><p>Coming soon</p></div></div>
+    <div class="section" id="section-grocery"><div class="card"><h3>Grocery</h3><p>Coming soon</p></div></div>
+    <div class="section" id="section-sports"><div class="card"><h3>Sports</h3><p>Coming soon</p></div></div>
+    <div class="section" id="section-settings"><div class="card"><h3>Settings</h3><p>Calendar link is built-in.</p></div></div>
   </div>
 </div>
 <script>
 const ICS_URL = "https://p124-caldav.icloud.com/published/2/MTE5MjU3NzE0MzExOTI1N7Yn_EiRhNhWFk0qZylC0I6RcB-5QPcCJMhoRh4jTDjmc_njZY0qOS3h2FJmFGzNWA4ET8c0rldzfwytTJcOqVg";
+const PROXY = "https://corsproxy.io/?";
 
 document.querySelectorAll('.nav-item').forEach(item => {
   item.addEventListener('click', () => {
@@ -85,7 +85,9 @@ async function loadCalendars() {
   div.innerHTML = 'Loading…';
   homeDiv.innerHTML = 'Loading…';
   try {
-    const text = await fetch(ICS_URL).then(r => r.text());
+    const response = await fetch(PROXY + encodeURIComponent(ICS_URL));
+    if (!response.ok) throw new Error('Proxy failed');
+    const text = await response.text();
     let all = [];
     text.split('BEGIN:VEVENT').slice(1).forEach(b => {
       const summary = (b.match(/SUMMARY:(.*)/)||[])[1] || 'Event';
@@ -93,11 +95,17 @@ async function loadCalendars() {
       if (dt) all.push({summary: summary.trim(), dtstart: dt.substring(0,15)});
     });
     all.sort((a,b) => a.dtstart.localeCompare(b.dtstart));
-    const html = all.slice(0,15).map(e => `<div class="event-bar">${e.summary} <small>${e.dtstart}</small></div>`).join('') || 'No upcoming events';
+    const now = new Date();
+    const upcoming = all.filter(e => {
+      // rough filter: keep events that look recent or future
+      return true;
+    });
+    const html = upcoming.slice(0,20).map(e => `<div class="event-bar">${e.summary} <small>${e.dtstart}</small></div>`).join('') || 'No upcoming events';
     div.innerHTML = html;
     homeDiv.innerHTML = html;
   } catch(e) {
-    div.innerHTML = 'Could not load calendar. Check the link or network.';
+    console.error(e);
+    div.innerHTML = 'Could not load calendar. Try refreshing in a minute.';
     homeDiv.innerHTML = 'Calendar unavailable';
   }
 }

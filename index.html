@@ -4,165 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Our Family</title>
-<link rel="manifest" href="manifest.json">
 <style>
-:root {
-  --bg: #f6f1ea;
-  --card: #fffdf9;
-  --text: #3d3429;
-  --muted: #8a7e72;
-  --accent: #c17f5a;
-  --border: #e8e0d6;
-  --shadow: 0 4px 20px rgba(61, 52, 41, 0.06);
-}
+:root { --bg: #f6f1ea; --card: #fffdf9; --text: #3d3429; --muted: #8a7e72; --accent: #c17f5a; --border: #e8e0d6; --shadow: 0 4px 20px rgba(61,52,41,0.06); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-}
-.sidebar {
-  width: 88px;
-  background: #faf6f1;
-  border-right: 1px solid var(--border);
-  padding: 20px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
+body { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; display: flex; }
+.sidebar { width: 88px; background: #faf6f1; border-right: 1px solid var(--border); padding: 20px 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .logo { font-size: 28px; font-weight: 600; margin-bottom: 16px; color: var(--accent); }
-.nav-item {
-  width: 68px;
-  padding: 12px 8px;
-  border-radius: 16px;
-  text-align: center;
-  font-size: 11px;
-  color: var(--muted);
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.nav-item.active, .nav-item:hover {
-  background: white;
-  color: var(--text);
-  box-shadow: var(--shadow);
-}
+.nav-item { width: 68px; padding: 12px 8px; border-radius: 16px; text-align: center; font-size: 11px; color: var(--muted); cursor: pointer; }
+.nav-item.active, .nav-item:hover { background: white; color: var(--text); box-shadow: var(--shadow); }
 .nav-item span { display: block; font-size: 22px; margin-bottom: 4px; }
 .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 28px 8px;
-}
-.header-left { display: flex; align-items: baseline; gap: 16px; }
+.header { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px 8px; }
 .family-name { font-size: 28px; font-weight: 600; }
-.time { font-size: 22px; color: var(--muted); }
-.header-right { display: flex; gap: 12px; align-items: center; }
-.icon-btn {
-  width: 44px; height: 44px;
-  border-radius: 14px;
-  background: white;
-  border: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-  cursor: pointer;
-}
-.quick-add {
-  background: #e07a5f;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.content {
-  flex: 1;
-  overflow-y: auto;
-  padding: 8px 28px 20px;
-}
+.time { font-size: 22px; color: var(--muted); margin-left: 16px; }
+.quick-add { background: #e07a5f; color: white; border: none; padding: 12px 20px; border-radius: 14px; font-weight: 600; cursor: pointer; }
+.content { flex: 1; overflow-y: auto; padding: 8px 28px 20px; }
 .section { display: none; }
 .section.active { display: block; }
-.home-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 0.9fr;
-  gap: 16px;
-}
-.card {
-  background: var(--card);
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: var(--shadow);
-  border: 1px solid rgba(232, 224, 214, 0.6);
-  margin-bottom: 16px;
-}
-.card h3 { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.5px; margin-bottom: 12px; text-transform: uppercase; }
-.big-date { font-size: 42px; font-weight: 600; line-height: 1; }
-.date-sub { font-size: 20px; color: var(--muted); margin: 4px 0 16px; }
-.weather-pill { display: inline-flex; align-items: center; gap: 8px; background: #fff8f0; padding: 8px 14px; border-radius: 20px; font-weight: 500; }
-.event-bar { padding: 10px 14px; border-radius: 12px; margin: 6px 0; font-weight: 500; }
-.event-allday { background: #f5e6d8; }
-.event-timed { background: #f0e0f0; }
-.event-dinner { background: #d6e8f5; }
-.task-item { margin: 10px 0; padding: 8px 0; border-bottom: 1px solid var(--border); }
-.task-name { font-weight: 600; }
-.task-next { font-size: 13px; color: var(--muted); }
-.weekend-card { border-left: 4px solid #c17f5a; }
-.task-reminder { border-left: 4px solid #7a9e7e; }
-.weekly {
-  display: flex;
-  gap: 8px;
-  padding: 12px 16px;
-  margin-top: 8px;
-}
-.day-forecast {
-  flex: 1;
-  text-align: center;
-  padding: 10px 6px;
-  border-radius: 14px;
-}
-.day-forecast.today { background: #fff8f0; }
-.forecast-temp { font-weight: 600; font-size: 15px; }
-.forecast-rain { font-size: 12px; color: #5a9fd4; }
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.4);
-  z-index: 100;
-  align-items: center;
-  justify-content: center;
-}
-.modal.show { display: flex; }
-.modal-content {
-  background: white;
-  border-radius: 20px;
-  padding: 24px;
-  width: 90%;
-  max-width: 420px;
-}
-input, textarea, select, button {
-  font-family: inherit;
-}
-.modal input, .modal textarea, .modal select {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  font-size: 16px;
-}
-.list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.card { background: var(--card); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.card h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 12px; text-transform: uppercase; }
+.event-bar { padding: 10px 14px; border-radius: 12px; margin: 6px 0; background: #f5e6d8; }
+input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid var(--border); border-radius: 12px; }
 </style>
 </head>
 <body>
@@ -176,373 +39,69 @@ input, textarea, select, button {
   <div class="nav-item" data-section="sports"><span>⚽</span>Sports</div>
   <div class="nav-item" data-section="settings"><span>⚙️</span>Settings</div>
 </div>
-
 <div class="main">
   <div class="header">
-    <div class="header-left">
-      <div class="family-name">Our Family</div>
-      <div class="time" id="clock">--:--</div>
-      <div id="headerWeather" style="color:var(--muted);font-size:15px;">☀️ TODAY --° / --°</div>
-    </div>
-    <div class="header-right">
-      <div class="icon-btn">🔔</div>
-      <div class="icon-btn" onclick="showSection('settings')">⚙️</div>
-      <button class="quick-add" onclick="openQuickAdd()">🎤 Quick add</button>
-    </div>
+    <div><span class="family-name">Our Family</span> <span class="time" id="clock">--:--</span></div>
+    <button class="quick-add" onclick="openQuickAdd()">🎤 Quick add</button>
   </div>
-
   <div class="content">
-    <!-- HOME -->
     <div class="section active" id="section-home">
-      <div class="home-grid">
-        <div class="card task-reminder" style="grid-column:1/3;display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div style="font-weight:600;" id="topTask">No urgent tasks</div>
-            <div style="font-size:14px;color:var(--muted);margin-top:4px;" id="topTaskSub">Add something with Quick add</div>
-          </div>
-          <button style="background:white;border:1px solid var(--border);padding:8px 16px;border-radius:12px;cursor:pointer;" onclick="completeTopTask()">Done</button>
-        </div>
-        <div class="card weekend-card">
-          <h3>This weekend</h3>
-          <div id="weekendEvents" style="font-size:14px;line-height:1.5;">Add calendar ICS URLs in Settings</div>
-        </div>
-        <div class="card" style="grid-row:span 2;">
-          <div class="big-date" id="dayName">Friday</div>
-          <div class="date-sub" id="fullDate">October 30</div>
-          <div class="weather-pill" id="weatherPill">☀️ --° · --° / --°</div>
-          <div style="margin:16px 0;" id="todayEvents"></div>
-          <div style="margin-top:24px;font-style:italic;color:var(--muted);font-size:14px;">
-            “God is our refuge and strength, a very present help in trouble.” Psalm 46:1 (KJV)
-          </div>
-        </div>
-        <div class="card">
-          <h3>Today</h3>
-          <div id="calendarEvents">
-            <div class="event-bar event-allday">All day · Family time</div>
-            <div class="event-bar event-dinner">6:00 · Dinner</div>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Tonight’s dinner</h3>
-          <div style="font-size:22px;font-weight:600;" id="dinner">Pizza night</div>
-        </div>
-      </div>
-      <div class="card weekly" id="weeklyForecast"></div>
+      <div class="card"><h3>Today & Upcoming</h3><div id="homeEvents">Loading calendar…</div></div>
     </div>
-
-    <!-- CALENDAR -->
     <div class="section" id="section-calendar">
       <div class="card">
-        <h3>Calendars</h3>
-        <p style="margin-bottom:12px;">Paste the <strong>Secret address in iCal format</strong> from Google Calendar settings.</p>
-        <input id="cal1" placeholder="Your ICS URL" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:12px;">
-        <input id="cal2" placeholder="Wife's ICS URL" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:12px;">
-        <button class="quick-add" onclick="loadCalendars()" style="margin-top:8px;">Load Events</button>
-        <div id="events" style="margin-top:16px;"></div>
+        <h3>Family Calendar</h3>
+        <p>Your iCloud calendar is loaded automatically.</p>
+        <div id="events">Loading events…</div>
       </div>
     </div>
-
-    <!-- TASKS -->
-    <div class="section" id="section-tasks">
-      <div class="card">
-        <h3>To-Do List</h3>
-        <input id="todoInput" placeholder="Add a task" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:12px;">
-        <button class="quick-add" onclick="addTodo()">Add</button>
-        <div id="todoList" style="margin-top:16px;"></div>
-      </div>
-    </div>
-
-    <!-- MEALS -->
-    <div class="section" id="section-meals">
-      <div class="card">
-        <h3>Tonight’s Dinner</h3>
-        <div style="font-size:24px;font-weight:600;margin:12px 0;" id="dinnerFull">Pizza night</div>
-        <input id="dinnerInput" placeholder="Change dinner" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:12px;">
-        <button class="quick-add" onclick="setDinner()">Set Dinner</button>
-      </div>
-      <div class="card">
-        <h3>Recipes</h3>
-        <input id="recipeName" placeholder="Recipe name" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:12px;">
-        <textarea id="recipeNotes" placeholder="Notes / ingredients" rows="3" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:12px;"></textarea>
-        <button class="quick-add" onclick="addRecipe()">Add Recipe</button>
-        <div id="recipeList" style="margin-top:16px;"></div>
-      </div>
-    </div>
-
-    <!-- GROCERY -->
-    <div class="section" id="section-grocery">
-      <div class="card">
-        <h3>Grocery List</h3>
-        <input id="groceryInput" placeholder="Add item" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:12px;">
-        <button class="quick-add" onclick="addGrocery()">Add</button>
-        <div id="groceryList" style="margin-top:16px;"></div>
-      </div>
-    </div>
-
-    <!-- SPORTS -->
-    <div class="section" id="section-sports">
-      <div class="card">
-        <h3>Sports Scores</h3>
-        <div style="display:flex;gap:8px;margin-bottom:16px;">
-          <button class="quick-add" onclick="loadSports('nfl')">NFL</button>
-          <button class="quick-add" onclick="loadSports('nba')">NBA</button>
-          <button class="quick-add" onclick="loadSports('mlb')">MLB</button>
-        </div>
-        <div id="sports"></div>
-      </div>
-    </div>
-
-    <!-- SETTINGS -->
-    <div class="section" id="section-settings">
-      <div class="card">
-        <h3>Settings</h3>
-        <p style="margin-bottom:12px;">Weather uses your location or this city:</p>
-        <input id="city" placeholder="City (optional)" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:12px;">
-        <button class="quick-add" onclick="saveSettings()">Save Settings</button>
-        <button style="width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--border);background:white;cursor:pointer;" onclick="clearAll()">Clear All Data</button>
-      </div>
-    </div>
+    <div class="section" id="section-tasks"><div class="card"><h3>Tasks</h3><div id="todoList"></div></div></div>
+    <div class="section" id="section-meals"><div class="card"><h3>Meals</h3><div id="dinner">Pizza night</div></div></div>
+    <div class="section" id="section-grocery"><div class="card"><h3>Grocery</h3><div id="groceryList"></div></div></div>
+    <div class="section" id="section-sports"><div class="card"><h3>Sports</h3><div id="sports"></div></div></div>
+    <div class="section" id="section-settings"><div class="card"><h3>Settings</h3><p>Calendar is hardcoded.</p></div></div>
   </div>
 </div>
-
-<div class="modal" id="quickModal">
-  <div class="modal-content">
-    <h2 style="margin-bottom:12px;">Quick Add</h2>
-    <select id="addType">
-      <option value="todo">To-Do / Task</option>
-      <option value="grocery">Grocery item</option>
-      <option value="dinner">Tonight’s dinner</option>
-    </select>
-    <input id="addText" placeholder="What needs to be done?">
-    <button class="quick-add" style="width:100%;justify-content:center;" onclick="saveQuickAdd()">Add</button>
-    <button style="width:100%;background:transparent;border:none;margin-top:8px;color:var(--muted);" onclick="closeModal()">Cancel</button>
-    <button class="quick-add" style="width:100%;background:#5a9fd4;margin-top:12px;" onclick="voiceAdd()">🎤 Speak it</button>
-  </div>
-</div>
-
 <script>
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-let recognition;
-if (SpeechRecognition) {
-  recognition = new SpeechRecognition();
-  recognition.lang = 'en-US';
-}
+const ICS_URL = "https://p124-caldav.icloud.com/published/2/MTE5MjU3NzE0MzExOTI1N7Yn_EiRhNhWFk0qZylC0I6RcB-5QPcCJMhoRh4jTDjmc_njZY0qOS3h2FJmFGzNWA4ET8c0rldzfwytTJcOqVg";
 
-// Navigation
 document.querySelectorAll('.nav-item').forEach(item => {
-  item.addEventListener('click', () => showSection(item.dataset.section));
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+    item.classList.add('active');
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('section-' + item.dataset.section).classList.add('active');
+  });
 });
 
-function showSection(name) {
-  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-  document.querySelector(`.nav-item[data-section="${name}"]`).classList.add('active');
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.getElementById('section-' + name).classList.add('active');
-  if (name === 'tasks') loadList('todos', 'todoList');
-  if (name === 'grocery') loadList('groceries', 'groceryList');
-  if (name === 'meals') { loadRecipes(); document.getElementById('dinnerFull').textContent = localStorage.getItem('dinner') || 'Pizza night'; }
-  if (name === 'calendar') {
-    document.getElementById('cal1').value = localStorage.getItem('cal1') || '';
-    document.getElementById('cal2').value = localStorage.getItem('cal2') || '';
-  }
-  if (name === 'settings') document.getElementById('city').value = localStorage.getItem('city') || '';
-}
-
 function updateClock() {
-  const now = new Date();
-  document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
-  document.getElementById('dayName').textContent = now.toLocaleDateString([], {weekday:'long'});
-  document.getElementById('fullDate').textContent = now.toLocaleDateString([], {month:'long', day:'numeric'});
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
 }
-setInterval(updateClock, 1000);
-updateClock();
+setInterval(updateClock, 1000); updateClock();
 
-async function loadWeather() {
-  let lat = 33.4484, lon = -112.0740; // Phoenix default
-  const city = localStorage.getItem('city');
-  if (city) {
-    try {
-      const g = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`).then(r=>r.json());
-      if (g.results?.[0]) { lat = g.results[0].latitude; lon = g.results[0].longitude; }
-    } catch(e) {}
-  } else if (navigator.geolocation) {
-    try {
-      const pos = await new Promise((r,j)=>navigator.geolocation.getCurrentPosition(r,j,{timeout:4000}));
-      lat = pos.coords.latitude; lon = pos.coords.longitude;
-    } catch(e) {}
-  }
-  try {
-    const d = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&temperature_unit=fahrenheit`).then(r=>r.json());
-    const hi = Math.round(d.daily.temperature_2m_max[0]);
-    const lo = Math.round(d.daily.temperature_2m_min[0]);
-    const cur = Math.round(d.current.temperature_2m);
-    document.getElementById('headerWeather').textContent = `☀️ TODAY ${hi}° / ${lo}°`;
-    document.getElementById('weatherPill').textContent = `☀️ ${cur}° · ${hi}° / ${lo}°`;
-    const days = ['Today','Sat','Sun','Mon','Tue','Wed','Thu'];
-    const strip = document.getElementById('weeklyForecast');
-    strip.innerHTML = '';
-    for (let i = 0; i < 7; i++) {
-      const div = document.createElement('div');
-      div.className = 'day-forecast' + (i===0?' today':'');
-      const h = Math.round(d.daily.temperature_2m_max[i]||hi);
-      const l = Math.round(d.daily.temperature_2m_min[i]||lo);
-      const rain = d.daily.precipitation_probability_max?.[i] || 0;
-      div.innerHTML = `<div>${days[i]}</div><div style="font-size:20px;">☀️</div><div class="forecast-temp">${h}° ${l}°</div><div class="forecast-rain">Rain ${rain}%</div>`;
-      strip.appendChild(div);
-    }
-  } catch(e) {}
-}
-loadWeather();
-
-function openQuickAdd() { document.getElementById('quickModal').classList.add('show'); document.getElementById('addText').focus(); }
-function closeModal() { document.getElementById('quickModal').classList.remove('show'); }
-function saveQuickAdd() {
-  const type = document.getElementById('addType').value;
-  const text = document.getElementById('addText').value.trim();
-  if (!text) return;
-  if (type === 'todo') {
-    const items = JSON.parse(localStorage.getItem('todos')||'[]');
-    items.unshift({text, done:false});
-    localStorage.setItem('todos', JSON.stringify(items));
-    document.getElementById('topTask').textContent = text;
-    document.getElementById('topTaskSub').textContent = 'Just added';
-  } else if (type === 'grocery') {
-    const items = JSON.parse(localStorage.getItem('groceries')||'[]');
-    items.push({text, done:false});
-    localStorage.setItem('groceries', JSON.stringify(items));
-  } else if (type === 'dinner') {
-    document.getElementById('dinner').textContent = text;
-    localStorage.setItem('dinner', text);
-  }
-  document.getElementById('addText').value = '';
-  closeModal();
-}
-function completeTopTask() {
-  document.getElementById('topTask').textContent = 'All caught up';
-  document.getElementById('topTaskSub').textContent = 'Nice work';
-}
-function voiceAdd() {
-  if (!recognition) { alert('Voice not supported'); return; }
-  recognition.onresult = e => {
-    document.getElementById('addText').value = e.results[0][0].transcript;
-    saveQuickAdd();
-  };
-  recognition.start();
-}
-
-function loadList(key, containerId) {
-  const items = JSON.parse(localStorage.getItem(key) || '[]');
-  const container = document.getElementById(containerId);
-  container.innerHTML = '';
-  items.forEach((item, i) => {
-    const div = document.createElement('div');
-    div.className = 'list-item';
-    div.innerHTML = `<span class="${item.done?'done':''}">${item.text}</span><button onclick="toggleItem('${key}',${i},'${containerId}')">${item.done?'Undo':'Done'}</button>`;
-    container.appendChild(div);
-  });
-}
-function addTodo() {
-  const text = document.getElementById('todoInput').value.trim();
-  if (!text) return;
-  const items = JSON.parse(localStorage.getItem('todos')||'[]');
-  items.unshift({text, done:false});
-  localStorage.setItem('todos', JSON.stringify(items));
-  document.getElementById('todoInput').value = '';
-  loadList('todos', 'todoList');
-}
-function addGrocery() {
-  const text = document.getElementById('groceryInput').value.trim();
-  if (!text) return;
-  const items = JSON.parse(localStorage.getItem('groceries')||'[]');
-  items.push({text, done:false});
-  localStorage.setItem('groceries', JSON.stringify(items));
-  document.getElementById('groceryInput').value = '';
-  loadList('groceries', 'groceryList');
-}
-function toggleItem(key, i, containerId) {
-  const items = JSON.parse(localStorage.getItem(key)||'[]');
-  items[i].done = !items[i].done;
-  localStorage.setItem(key, JSON.stringify(items));
-  loadList(key, containerId);
-}
-function setDinner() {
-  const text = document.getElementById('dinnerInput').value.trim();
-  if (!text) return;
-  localStorage.setItem('dinner', text);
-  document.getElementById('dinner').textContent = text;
-  document.getElementById('dinnerFull').textContent = text;
-  document.getElementById('dinnerInput').value = '';
-}
-function loadRecipes() {
-  const recipes = JSON.parse(localStorage.getItem('recipes')||'[]');
-  const container = document.getElementById('recipeList');
-  container.innerHTML = '';
-  recipes.forEach((r, i) => {
-    const div = document.createElement('div');
-    div.className = 'list-item';
-    div.innerHTML = `<div><strong>${r.name}</strong><br><small>${r.notes}</small></div><button onclick="removeRecipe(${i})">✕</button>`;
-    container.appendChild(div);
-  });
-}
-function addRecipe() {
-  const name = document.getElementById('recipeName').value.trim();
-  const notes = document.getElementById('recipeNotes').value.trim();
-  if (!name) return;
-  const recipes = JSON.parse(localStorage.getItem('recipes')||'[]');
-  recipes.push({name, notes});
-  localStorage.setItem('recipes', JSON.stringify(recipes));
-  document.getElementById('recipeName').value = '';
-  document.getElementById('recipeNotes').value = '';
-  loadRecipes();
-}
-function removeRecipe(i) {
-  const recipes = JSON.parse(localStorage.getItem('recipes')||'[]');
-  recipes.splice(i,1);
-  localStorage.setItem('recipes', JSON.stringify(recipes));
-  loadRecipes();
-}
 async function loadCalendars() {
-  const urls = [document.getElementById('cal1').value, document.getElementById('cal2').value].filter(Boolean);
-  localStorage.setItem('cal1', document.getElementById('cal1').value);
-  localStorage.setItem('cal2', document.getElementById('cal2').value);
   const div = document.getElementById('events');
+  const homeDiv = document.getElementById('homeEvents');
   div.innerHTML = 'Loading…';
-  let all = [];
-  for (const url of urls) {
-    try {
-      const text = await fetch(url).then(r=>r.text());
-      text.split('BEGIN:VEVENT').slice(1).forEach(b => {
-        const s = (b.match(/SUMMARY:(.*)/)||[])[1]||'Event';
-        const d = (b.match(/DTSTART[^:]*:(.*)/)||[])[1]||'';
-        if (d) all.push({summary:s, dtstart:d.substring(0,15)});
-      });
-    } catch(e) {}
-  }
-  all.sort((a,b)=>a.dtstart.localeCompare(b.dtstart));
-  div.innerHTML = all.slice(0,12).map(e => `<div class="event-bar">${e.summary} <small>${e.dtstart}</small></div>`).join('') || 'No events found';
-}
-async function loadSports(league) {
-  const map = {nfl:'football/nfl', nba:'basketball/nba', mlb:'baseball/mlb'};
+  homeDiv.innerHTML = 'Loading…';
   try {
-    const d = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${map[league]}/scoreboard`).then(r=>r.json());
-    const evs = d.events || [];
-    document.getElementById('sports').innerHTML = evs.slice(0,5).map(ev => {
-      const c = ev.competitions[0];
-      const h = c.competitors.find(x=>x.homeAway==='home');
-      const a = c.competitors.find(x=>x.homeAway==='away');
-      return `${a.team.abbreviation} ${a.score||'-'} @ ${h.team.abbreviation} ${h.score||'-'} (${ev.status.type.shortDetail})`;
-    }).join('<br>') || 'No games';
-  } catch(e) { document.getElementById('sports').textContent = 'Unavailable'; }
+    const text = await fetch(ICS_URL).then(r => r.text());
+    let all = [];
+    text.split('BEGIN:VEVENT').slice(1).forEach(b => {
+      const summary = (b.match(/SUMMARY:(.*)/)||[])[1] || 'Event';
+      const dt = (b.match(/DTSTART[^:]*:(.*)/)||[])[1] || '';
+      if (dt) all.push({summary: summary.trim(), dtstart: dt.substring(0,15)});
+    });
+    all.sort((a,b) => a.dtstart.localeCompare(b.dtstart));
+    const html = all.slice(0,15).map(e => `<div class="event-bar">${e.summary} <small>${e.dtstart}</small></div>`).join('') || 'No upcoming events';
+    div.innerHTML = html;
+    homeDiv.innerHTML = html;
+  } catch(e) {
+    div.innerHTML = 'Could not load calendar. Check the link or network.';
+    homeDiv.innerHTML = 'Calendar unavailable';
+  }
 }
-function saveSettings() {
-  localStorage.setItem('city', document.getElementById('city').value);
-  alert('Saved');
-  loadWeather();
-}
-function clearAll() {
-  if (confirm('Clear all data?')) { localStorage.clear(); location.reload(); }
-}
-if (localStorage.getItem('dinner')) document.getElementById('dinner').textContent = localStorage.getItem('dinner');
+loadCalendars();
 </script>
 </body>
 </html>

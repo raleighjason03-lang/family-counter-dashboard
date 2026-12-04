@@ -6,13 +6,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Our Family</title>
 <style>
-:root { --bg: #f6f1ea; --card: #fffdf9; --text: #3d3429; --muted: #8a7e72; --accent: #c17f5a; --border: #e8e0d6; --shadow: 0 4px 20px rgba(61,52,41,0.06); }
+:root { --bg: #f6f1ea; --card: #fffdf9; --text: #3d3429; --muted: #8a7e72; --accent: #c17f5a; --border: #e8e0d6; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; display: flex; }
 .sidebar { width: 88px; background: #faf6f1; border-right: 1px solid var(--border); padding: 20px 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .logo { font-size: 28px; font-weight: 600; margin-bottom: 16px; color: var(--accent); }
 .nav-item { width: 68px; padding: 12px 8px; border-radius: 16px; text-align: center; font-size: 11px; color: var(--muted); cursor: pointer; }
-.nav-item.active, .nav-item:hover { background: white; color: var(--text); box-shadow: var(--shadow); }
+.nav-item.active, .nav-item:hover { background: white; color: var(--text); box-shadow: 0 4px 20px rgba(61,52,41,0.06); }
 .nav-item span { display: block; font-size: 22px; margin-bottom: 4px; }
 .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
 .header { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px 8px; }
@@ -22,26 +22,19 @@ body { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; ba
 .content { flex: 1; overflow-y: auto; padding: 8px 28px 20px; }
 .section { display: none; }
 .section.active { display: block; }
-.card { background: var(--card); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
-.card h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 12px; text-transform: uppercase; }
-.home-grid { display: grid; grid-template-columns: 1.2fr 1fr 0.9fr; gap: 16px; }
-.big-date { font-size: 42px; font-weight: 600; line-height: 1; }
-.date-sub { font-size: 20px; color: var(--muted); margin: 4px 0 16px; }
-.event-bar { padding: 10px 14px; border-radius: 12px; margin: 6px 0; font-weight: 500; }
-.event-allday { background: #f5e6d8; }
-.event-timed { background: #e8d4f0; }
-.event-dinner { background: #d6e8f5; }
+.card { background: var(--card); border-radius: 20px; padding: 20px; box-shadow: 0 4px 20px rgba(61,52,41,0.06); margin-bottom: 16px; }
 .week-view { background: white; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
-.week-header { display: grid; grid-template-columns: 60px repeat(7, 1fr); border-bottom: 1px solid var(--border); }
-.week-day { padding: 10px 6px; text-align: center; font-size: 13px; }
+.week-header { display: grid; grid-template-columns: 60px repeat(7, 1fr); border-bottom: 1px solid var(--border); background: #faf6f1; }
+.week-day { padding: 12px 6px; text-align: center; font-size: 13px; }
 .week-day.today { background: #fff8f0; font-weight: 600; }
 .hours { display: grid; grid-template-columns: 60px repeat(7, 1fr); }
-.hour-label { font-size: 11px; color: var(--muted); text-align: right; padding-right: 8px; height: 48px; }
-.hour-cell { border-left: 1px solid #f0ebe4; border-bottom: 1px solid #f8f5f1; height: 48px; position: relative; }
-.event-block { position: absolute; left: 2px; right: 2px; background: #d6e8f5; border-radius: 8px; padding: 4px 6px; font-size: 12px; font-weight: 500; overflow: hidden; }
-.view-toggle { display: flex; gap: 8px; margin-bottom: 12px; }
-.view-btn { padding: 8px 16px; border-radius: 12px; border: 1px solid var(--border); background: white; cursor: pointer; }
-.view-btn.active { background: #3d3429; color: white; }
+.hour-label { font-size: 11px; color: var(--muted); text-align: right; padding-right: 8px; height: 52px; }
+.hour-cell { border-left: 1px solid #f0ebe4; border-bottom: 1px solid #f8f5f1; height: 52px; position: relative; }
+.event-block { position: absolute; left: 3px; right: 3px; background: #d6e8f5; border-radius: 8px; padding: 4px 6px; font-size: 12px; font-weight: 500; cursor: pointer; overflow: hidden; z-index: 2; }
+.event-block:hover { filter: brightness(0.95); }
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 100; align-items: center; justify-content: center; }
+.modal.show { display: flex; }
+.modal-content { background: white; border-radius: 20px; padding: 24px; width: 90%; max-width: 420px; }
 </style>
 </head>
 <body>
@@ -58,37 +51,15 @@ body { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; ba
 <div class="main">
   <div class="header">
     <div><span class="family-name">Our Family</span> <span class="time" id="clock">--:--</span></div>
-    <button class="quick-add" onclick="alert('Quick add / voice coming soon')">🎤 Quick add</button>
+    <button class="quick-add" onclick="alert('Quick add coming soon')">🎤 Quick add</button>
   </div>
   <div class="content">
-    <!-- HOME -->
     <div class="section active" id="section-home">
-      <div class="home-grid">
-        <div class="card">
-          <div class="big-date" id="dayName">Friday</div>
-          <div class="date-sub" id="fullDate">December 4</div>
-          <div id="todayEvents">Loading…</div>
-        </div>
-        <div class="card">
-          <h3>Today</h3>
-          <div id="homeToday"></div>
-        </div>
-        <div class="card">
-          <h3>Upcoming</h3>
-          <div id="homeUpcoming"></div>
-        </div>
-      </div>
+      <div class="card"><h3>Home</h3><div id="homeContent">Loading…</div></div>
     </div>
-
-    <!-- CALENDAR -->
     <div class="section" id="section-calendar">
-      <div class="view-toggle">
-        <button class="view-btn active" onclick="setView('week')">Week</button>
-        <button class="view-btn" onclick="setView('month')">Month</button>
-      </div>
       <div id="calendarView">Loading calendar…</div>
     </div>
-
     <div class="section" id="section-tasks"><div class="card"><h3>Tasks</h3><p>Coming soon</p></div></div>
     <div class="section" id="section-meals"><div class="card"><h3>Meals</h3><p>Coming soon</p></div></div>
     <div class="section" id="section-grocery"><div class="card"><h3>Grocery</h3><p>Coming soon</p></div></div>
@@ -96,11 +67,20 @@ body { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; ba
     <div class="section" id="section-settings"><div class="card"><h3>Settings</h3><p>Auto-syncs with iCloud.</p></div></div>
   </div>
 </div>
+
+<div class="modal" id="eventModal">
+  <div class="modal-content">
+    <h2 id="modalTitle" style="margin-bottom:8px;"></h2>
+    <div id="modalTime" style="color:var(--muted);margin-bottom:12px;"></div>
+    <div id="modalLocation" style="margin-bottom:16px;"></div>
+    <button class="quick-add" style="width:100%;" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
 <script>
 const ICS_URL = "https://p124-caldav.icloud.com/published/2/MTE5MjU3NzE0MzExOTI1N7Yn_EiRhNhWFk0qZylC0I6RcB-5QPcCJMhoRh4jTDjmc_njZY0qOS3h2FJmFGzNWA4ET8c0rldzfwytTJcOqVg";
 const PROXY = "https://proxy.cors.dev/";
 let allEvents = [];
-let currentView = 'week';
 
 document.querySelectorAll('.nav-item').forEach(item => {
   item.addEventListener('click', () => {
@@ -108,15 +88,12 @@ document.querySelectorAll('.nav-item').forEach(item => {
     item.classList.add('active');
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.getElementById('section-' + item.dataset.section).classList.add('active');
-    if (item.dataset.section === 'calendar') renderCalendar();
+    if (item.dataset.section === 'calendar') renderWeek();
   });
 });
 
 function updateClock() {
-  const now = new Date();
-  document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
-  document.getElementById('dayName').textContent = now.toLocaleDateString([], {weekday:'long'});
-  document.getElementById('fullDate').textContent = now.toLocaleDateString([], {month:'long', day:'numeric'});
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
 }
 setInterval(updateClock, 1000); updateClock();
 
@@ -143,62 +120,47 @@ async function loadEvents() {
     text.split('BEGIN:VEVENT').slice(1).forEach(b => {
       const summary = ((b.match(/SUMMARY:(.*)/)||[])[1] || 'Event').trim();
       const dt = (b.match(/DTSTART[^:]*:(.*)/)||[])[1] || '';
+      const locMatch = b.match(/LOCATION:(.*)/);
+      const location = locMatch ? locMatch[1].replace(/\\n/g, ', ').trim() : '';
       const date = parseICSDate(dt);
-      if (date && !isNaN(date.getTime())) allEvents.push({summary, date});
+      if (date && !isNaN(date.getTime())) allEvents.push({summary, date, location});
     });
     allEvents.sort((a,b) => a.date - b.date);
     renderHome();
-    renderCalendar();
+    renderWeek();
   } catch(e) {
-    document.getElementById('homeToday').innerHTML = 'Calendar unavailable';
+    document.getElementById('homeContent').innerHTML = 'Calendar unavailable';
     document.getElementById('calendarView').innerHTML = 'Could not load calendar';
   }
 }
 
 function renderHome() {
   const now = new Date();
-  const todayStr = now.toDateString();
-  const today = allEvents.filter(e => e.date.toDateString() === todayStr);
-  const upcoming = allEvents.filter(e => e.date > now).slice(0, 6);
-
-  document.getElementById('homeToday').innerHTML = today.length
-    ? today.map(e => `<div class="event-bar event-timed">${formatTime(e.date)} · ${e.summary}</div>`).join('')
-    : '<div class="event-bar">Nothing scheduled today</div>';
-
-  document.getElementById('homeUpcoming').innerHTML = upcoming.length
-    ? upcoming.map(e => `<div class="event-bar">${e.date.toLocaleDateString([], {month:'short', day:'numeric'})} · ${e.summary}</div>`).join('')
-    : 'No upcoming events';
+  const today = allEvents.filter(e => e.date.toDateString() === now.toDateString());
+  document.getElementById('homeContent').innerHTML =
+    `<div style="font-size:32px;font-weight:600;">${now.toLocaleDateString([], {weekday:'long'})}</div>
+     <div style="color:var(--muted);margin-bottom:16px;">${now.toLocaleDateString([], {month:'long', day:'numeric'})}</div>
+     <h3>Today</h3>` +
+    (today.length ? today.map(e => `<div style="padding:10px;margin:6px 0;background:#f5e6d8;border-radius:12px;">${formatTime(e.date)} · ${e.summary}</div>`).join('') : '<p>Nothing scheduled today</p>');
 }
 
-function setView(v) {
-  currentView = v;
-  document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
-  renderCalendar();
-}
-
-function renderCalendar() {
+function renderWeek() {
   const el = document.getElementById('calendarView');
-  if (currentView === 'week') renderWeek(el);
-  else renderMonth(el);
-}
-
-function renderWeek(el) {
   const now = new Date();
   const start = new Date(now);
   start.setDate(now.getDate() - now.getDay());
+  start.setHours(0,0,0,0);
+
   let html = '<div class="week-view"><div class="week-header"><div></div>';
-  const days = [];
   for (let i = 0; i < 7; i++) {
     const d = new Date(start);
     d.setDate(start.getDate() + i);
-    days.push(d);
     const isToday = d.toDateString() === now.toDateString();
     html += `<div class="week-day ${isToday?'today':''}">${d.toLocaleDateString([], {weekday:'short'})}<br><strong>${d.getDate()}</strong></div>`;
   }
   html += '</div><div class="hours">';
   for (let h = 7; h <= 20; h++) {
-    html += `<div class="hour-label">${h > 12 ? h-12 : h}${h>=12?'PM':'AM'}</div>`;
+    html += `<div class="hour-label">${h===0?'12AM':h<12?h+'AM':h===12?'12PM':(h-12)+'PM'}</div>`;
     for (let i = 0; i < 7; i++) {
       html += `<div class="hour-cell" data-day="${i}" data-hour="${h}"></div>`;
     }
@@ -206,8 +168,6 @@ function renderWeek(el) {
   html += '</div></div>';
   el.innerHTML = html;
 
-  // Place events
-  const cells = el.querySelectorAll('.hour-cell');
   allEvents.forEach(ev => {
     const dayIndex = Math.floor((ev.date - start) / 86400000);
     if (dayIndex >= 0 && dayIndex < 7) {
@@ -219,7 +179,8 @@ function renderWeek(el) {
           block.className = 'event-block';
           block.textContent = ev.summary;
           block.style.top = '4px';
-          block.style.height = '40px';
+          block.style.height = '44px';
+          block.onclick = () => showEvent(ev);
           cell.appendChild(block);
         }
       }
@@ -227,22 +188,13 @@ function renderWeek(el) {
   });
 }
 
-function renderMonth(el) {
-  const now = new Date();
-  const year = now.getFullYear(), month = now.getMonth();
-  const first = new Date(year, month, 1).getDay();
-  const days = new Date(year, month+1, 0).getDate();
-  let html = `<div class="card"><h3>${now.toLocaleDateString([], {month:'long', year:'numeric'})}</h3><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">`;
-  ['S','M','T','W','T','F','S'].forEach(d => html += `<div style="text-align:center;font-size:12px;color:var(--muted);">${d}</div>`);
-  for (let i = 0; i < first; i++) html += '<div></div>';
-  for (let d = 1; d <= days; d++) {
-    const date = new Date(year, month, d);
-    const has = allEvents.some(e => e.date.toDateString() === date.toDateString());
-    html += `<div style="padding:8px;text-align:center;border-radius:8px;background:${date.toDateString()===now.toDateString()?'#fff8f0':'white'};">${d}${has?' <span style="color:var(--accent);">•</span>':''}</div>`;
-  }
-  html += '</div></div>';
-  el.innerHTML = html;
+function showEvent(ev) {
+  document.getElementById('modalTitle').textContent = ev.summary;
+  document.getElementById('modalTime').textContent = ev.date.toLocaleString([], {weekday:'long', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+  document.getElementById('modalLocation').innerHTML = ev.location ? `<strong>Location:</strong><br>${ev.location}` : 'No location';
+  document.getElementById('eventModal').classList.add('show');
 }
+function closeModal() { document.getElementById('eventModal').classList.remove('show'); }
 
 loadEvents();
 setInterval(loadEvents, 180000);

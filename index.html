@@ -16,29 +16,37 @@ body { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; ba
 .nav-item span { display: block; font-size: 22px; margin-bottom: 4px; }
 .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
 .header { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px 8px; }
-.header-left { display: flex; align-items: baseline; gap: 16px; }
 .family-name { font-size: 28px; font-weight: 600; }
-.time { font-size: 22px; color: var(--muted); }
+.time { font-size: 22px; color: var(--muted); margin-left: 16px; }
 .quick-add { background: #e07a5f; color: white; border: none; padding: 12px 20px; border-radius: 14px; font-weight: 600; cursor: pointer; }
 .content { flex: 1; overflow-y: auto; padding: 8px 28px 20px; }
 .section { display: none; }
 .section.active { display: block; }
-.home-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
-.card { background: var(--card); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); border: 1px solid rgba(232,224,214,0.6); margin-bottom: 16px; }
-.card h3 { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.5px; margin-bottom: 12px; text-transform: uppercase; }
-.big-date { font-size: 42px; font-weight: 600; line-height: 1; }
-.date-sub { font-size: 20px; color: var(--muted); margin: 4px 0 16px; }
-.event-item { padding: 10px 14px; border-radius: 12px; margin: 6px 0; background: #f5e6d8; }
+.card { background: var(--card); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.card h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 12px; text-transform: uppercase; }
+.cal-layout { display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
+.month-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.month-title { font-size: 22px; font-weight: 600; }
+.nav-btn { background: white; border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+.weekday-row { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.day-cell { min-height: 78px; background: white; border-radius: 12px; padding: 6px; cursor: pointer; border: 1px solid transparent; }
+.day-cell:hover { border-color: var(--accent); }
+.day-cell.today { background: #fff8f0; }
+.day-cell.selected { border-color: var(--accent); background: #fff3eb; }
+.day-num { font-weight: 600; font-size: 14px; }
+.day-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; display: inline-block; margin: 2px; }
+.side-panel h3 { margin-top: 0; }
+.event-item { padding: 10px 12px; border-radius: 12px; margin: 6px 0; background: #f5e6d8; }
 .event-time { font-size: 13px; color: var(--muted); }
-.day-group { margin-bottom: 18px; }
-.day-title { font-weight: 600; margin-bottom: 6px; color: var(--accent); }
+.day-detail { margin-top: 16px; }
 </style>
 </head>
 <body>
 <div class="sidebar">
   <div class="logo">H</div>
-  <div class="nav-item active" data-section="home"><span>🏠</span>Home</div>
-  <div class="nav-item" data-section="calendar"><span>📅</span>Calendar</div>
+  <div class="nav-item" data-section="home"><span>🏠</span>Home</div>
+  <div class="nav-item active" data-section="calendar"><span>📅</span>Calendar</div>
   <div class="nav-item" data-section="tasks"><span>✅</span>Tasks</div>
   <div class="nav-item" data-section="meals"><span>🍽️</span>Meals</div>
   <div class="nav-item" data-section="grocery"><span>🛒</span>Grocery</div>
@@ -47,44 +55,46 @@ body { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; ba
 </div>
 <div class="main">
   <div class="header">
-    <div class="header-left">
-      <div class="family-name">Our Family</div>
-      <div class="time" id="clock">--:--</div>
-    </div>
-    <button class="quick-add" onclick="alert('Quick add / voice coming soon')">🎤 Quick add</button>
+    <div><span class="family-name">Our Family</span> <span class="time" id="clock">--:--</span></div>
+    <button class="quick-add" onclick="alert('Quick add coming soon')">🎤 Quick add</button>
   </div>
   <div class="content">
-    <div class="section active" id="section-home">
-      <div class="home-grid">
+    <div class="section" id="section-home">
+      <div class="card"><h3>Home</h3><div id="homeEvents">Loading…</div></div>
+    </div>
+    <div class="section active" id="section-calendar">
+      <div class="cal-layout">
         <div class="card">
-          <div class="big-date" id="dayName">Friday</div>
-          <div class="date-sub" id="fullDate">December 4</div>
-          <h3>Upcoming</h3>
-          <div id="homeEvents">Loading calendar…</div>
+          <div class="month-header">
+            <button class="nav-btn" onclick="changeMonth(-1)">‹</button>
+            <div class="month-title" id="monthTitle">December 2026</div>
+            <button class="nav-btn" onclick="changeMonth(1)">›</button>
+          </div>
+          <div class="weekday-row">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div class="days-grid" id="daysGrid"></div>
+          <div class="day-detail" id="dayDetail"></div>
         </div>
-        <div class="card">
-          <h3>Today</h3>
-          <div id="todayEvents">Loading…</div>
+        <div class="card side-panel">
+          <h3>This Week</h3>
+          <div id="weekEvents">Loading…</div>
         </div>
       </div>
     </div>
-    <div class="section" id="section-calendar">
-      <div class="card">
-        <h3>Family Calendar</h3>
-        <p style="margin-bottom:12px;color:var(--muted);">Auto-loads from your iCloud calendar. Refreshes every few minutes.</p>
-        <div id="events">Loading events…</div>
-      </div>
-    </div>
-    <div class="section" id="section-tasks"><div class="card"><h3>Tasks</h3><p>Coming soon — use Quick add for now.</p></div></div>
-    <div class="section" id="section-meals"><div class="card"><h3>Meals</h3><p>Coming soon.</p></div></div>
-    <div class="section" id="section-grocery"><div class="card"><h3>Grocery</h3><p>Coming soon.</p></div></div>
-    <div class="section" id="section-sports"><div class="card"><h3>Sports</h3><p>Coming soon.</p></div></div>
-    <div class="section" id="section-settings"><div class="card"><h3>Settings</h3><p>Calendar is linked and auto-syncs.</p></div></div>
+    <div class="section" id="section-tasks"><div class="card"><h3>Tasks</h3><p>Coming soon</p></div></div>
+    <div class="section" id="section-meals"><div class="card"><h3>Meals</h3><p>Coming soon</p></div></div>
+    <div class="section" id="section-grocery"><div class="card"><h3>Grocery</h3><p>Coming soon</p></div></div>
+    <div class="section" id="section-sports"><div class="card"><h3>Sports</h3><p>Coming soon</p></div></div>
+    <div class="section" id="section-settings"><div class="card"><h3>Settings</h3><p>Auto-syncs with your iCloud calendar.</p></div></div>
   </div>
 </div>
 <script>
 const ICS_URL = "https://p124-caldav.icloud.com/published/2/MTE5MjU3NzE0MzExOTI1N7Yn_EiRhNhWFk0qZylC0I6RcB-5QPcCJMhoRh4jTDjmc_njZY0qOS3h2FJmFGzNWA4ET8c0rldzfwytTJcOqVg";
 const PROXY = "https://proxy.cors.dev/";
+let allEvents = [];
+let current = new Date();
+let selectedDate = new Date();
 
 document.querySelectorAll('.nav-item').forEach(item => {
   item.addEventListener('click', () => {
@@ -96,106 +106,112 @@ document.querySelectorAll('.nav-item').forEach(item => {
 });
 
 function updateClock() {
-  const now = new Date();
-  document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
-  document.getElementById('dayName').textContent = now.toLocaleDateString([], {weekday:'long'});
-  document.getElementById('fullDate').textContent = now.toLocaleDateString([], {month:'long', day:'numeric'});
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
 }
-setInterval(updateClock, 1000);
-updateClock();
+setInterval(updateClock, 1000); updateClock();
 
 function parseICSDate(dt) {
   if (!dt) return null;
-  dt = dt.replace(/T/g, '').replace(/Z/g, '');
-  if (dt.length >= 8) {
-    const y = dt.substring(0,4);
-    const m = dt.substring(4,6);
-    const d = dt.substring(6,8);
-    let h = '00', min = '00';
-    if (dt.length >= 12) {
-      h = dt.substring(8,10);
-      min = dt.substring(10,12);
-    }
-    return new Date(`${y}-${m}-${d}T${h}:${min}:00`);
-  }
-  return null;
+  dt = dt.replace(/T/g,'').replace(/Z/g,'');
+  if (dt.length < 8) return null;
+  const y = +dt.substr(0,4), m = +dt.substr(4,2)-1, d = +dt.substr(6,2);
+  let h = 0, min = 0;
+  if (dt.length >= 12) { h = +dt.substr(8,2); min = +dt.substr(10,2); }
+  return new Date(y, m, d, h, min);
 }
 
 function formatTime(date) {
-  if (!date) return '';
   return date.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
 }
 
 function formatDay(date) {
-  if (!date) return '';
   return date.toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'});
 }
 
-async function loadCalendars() {
-  const homeDiv = document.getElementById('homeEvents');
-  const todayDiv = document.getElementById('todayEvents');
-  const calDiv = document.getElementById('events');
-  homeDiv.innerHTML = 'Loading…';
-  todayDiv.innerHTML = 'Loading…';
-  calDiv.innerHTML = 'Loading…';
-
+async function loadEvents() {
   try {
-    const response = await fetch(PROXY + ICS_URL);
-    if (!response.ok) throw new Error('Failed ' + response.status);
-    const text = await response.text();
-    let events = [];
-    text.split('BEGIN:VEVENT').slice(1).forEach(block => {
-      const summary = ((block.match(/SUMMARY:(.*)/) || [])[1] || 'Event').trim();
-      const dtRaw = (block.match(/DTSTART[^:]*:(.*)/) || [])[1] || '';
-      const date = parseICSDate(dtRaw);
-      if (date && !isNaN(date)) {
-        events.push({ summary, date });
-      }
+    const res = await fetch(PROXY + ICS_URL);
+    if (!res.ok) throw new Error();
+    const text = await res.text();
+    allEvents = [];
+    text.split('BEGIN:VEVENT').slice(1).forEach(b => {
+      const summary = ((b.match(/SUMMARY:(.*)/)||[])[1] || 'Event').trim();
+      const dt = (b.match(/DTSTART[^:]*:(.*)/)||[])[1] || '';
+      const date = parseICSDate(dt);
+      if (date && !isNaN(date.getTime())) allEvents.push({summary, date});
     });
-
-    events.sort((a,b) => a.date - b.date);
-    const now = new Date();
-    const upcoming = events.filter(e => e.date >= new Date(now.getTime() - 86400000 * 2)); // last 2 days + future
-
-    // Home: next few
-    homeDiv.innerHTML = upcoming.slice(0,8).map(e =>
-      `<div class="event-item"><div>${e.summary}</div><div class="event-time">${formatDay(e.date)} · ${formatTime(e.date)}</div></div>`
-    ).join('') || 'No upcoming events';
-
-    // Today
-    const todayStr = now.toDateString();
-    const todayEvents = events.filter(e => e.date.toDateString() === todayStr);
-    todayDiv.innerHTML = todayEvents.length
-      ? todayEvents.map(e => `<div class="event-item"><div>${e.summary}</div><div class="event-time">${formatTime(e.date)}</div></div>`).join('')
-      : 'Nothing scheduled today';
-
-    // Full calendar grouped by day
-    const byDay = {};
-    upcoming.forEach(e => {
-      const key = e.date.toDateString();
-      if (!byDay[key]) byDay[key] = [];
-      byDay[key].push(e);
-    });
-    let calHtml = '';
-    Object.keys(byDay).slice(0, 14).forEach(key => {
-      calHtml += `<div class="day-group"><div class="day-title">${formatDay(new Date(key))}</div>`;
-      byDay[key].forEach(e => {
-        calHtml += `<div class="event-item"><div>${e.summary}</div><div class="event-time">${formatTime(e.date)}</div></div>`;
-      });
-      calHtml += '</div>';
-    });
-    calDiv.innerHTML = calHtml || 'No events';
-  } catch(err) {
-    console.error(err);
-    homeDiv.innerHTML = 'Calendar temporarily unavailable';
-    todayDiv.innerHTML = '';
-    calDiv.innerHTML = 'Could not load calendar. Refresh in a moment.';
+    allEvents.sort((a,b) => a.date - b.date);
+    renderMonth();
+    renderWeek();
+    renderDayDetail(selectedDate);
+  } catch(e) {
+    document.getElementById('weekEvents').innerHTML = 'Could not load calendar';
+    document.getElementById('dayDetail').innerHTML = 'Calendar unavailable';
   }
 }
 
-loadCalendars();
-// Auto-refresh every 3 minutes
-setInterval(loadCalendars, 180000);
+function changeMonth(delta) {
+  current.setMonth(current.getMonth() + delta);
+  renderMonth();
+}
+
+function renderMonth() {
+  const year = current.getFullYear();
+  const month = current.getMonth();
+  document.getElementById('monthTitle').textContent = current.toLocaleDateString([], {month:'long', year:'numeric'});
+  const first = new Date(year, month, 1);
+  const startDay = first.getDay();
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const grid = document.getElementById('daysGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < startDay; i++) {
+    const empty = document.createElement('div');
+    empty.className = 'day-cell';
+    empty.style.visibility = 'hidden';
+    grid.appendChild(empty);
+  }
+  const today = new Date();
+  for (let d = 1; d <= daysInMonth; d++) {
+    const cellDate = new Date(year, month, d);
+    const cell = document.createElement('div');
+    cell.className = 'day-cell';
+    if (cellDate.toDateString() === today.toDateString()) cell.classList.add('today');
+    if (cellDate.toDateString() === selectedDate.toDateString()) cell.classList.add('selected');
+    const hasEvents = allEvents.some(e => e.date.toDateString() === cellDate.toDateString());
+    cell.innerHTML = `<div class="day-num">${d}</div>${hasEvents ? '<span class="day-dot"></span>' : ''}`;
+    cell.onclick = () => {
+      selectedDate = cellDate;
+      renderMonth();
+      renderDayDetail(cellDate);
+    };
+    grid.appendChild(cell);
+  }
+}
+
+function renderDayDetail(date) {
+  const dayEvents = allEvents.filter(e => e.date.toDateString() === date.toDateString());
+  const el = document.getElementById('dayDetail');
+  el.innerHTML = `<h3 style="margin-top:8px;">${formatDay(date)}</h3>` +
+    (dayEvents.length
+      ? dayEvents.map(e => `<div class="event-item"><div>${e.summary}</div><div class="event-time">${formatTime(e.date)}</div></div>`).join('')
+      : '<p style="color:var(--muted);">No events this day</p>');
+}
+
+function renderWeek() {
+  const now = new Date();
+  const weekStart = new Date(now);
+  weekStart.setDate(now.getDate() - now.getDay());
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekStart.getDate() + 7);
+  const week = allEvents.filter(e => e.date >= weekStart && e.date < weekEnd);
+  const el = document.getElementById('weekEvents');
+  el.innerHTML = week.length
+    ? week.map(e => `<div class="event-item"><div>${e.summary}</div><div class="event-time">${formatDay(e.date)} · ${formatTime(e.date)}</div></div>`).join('')
+    : 'Nothing this week';
+}
+
+loadEvents();
+setInterval(loadEvents, 180000);
 </script>
 </body>
 </html>

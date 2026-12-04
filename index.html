@@ -63,7 +63,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; ba
 </div>
 <script>
 const ICS_URL = "https://p124-caldav.icloud.com/published/2/MTE5MjU3NzE0MzExOTI1N7Yn_EiRhNhWFk0qZylC0I6RcB-5QPcCJMhoRh4jTDjmc_njZY0qOS3h2FJmFGzNWA4ET8c0rldzfwytTJcOqVg";
-const PROXY = "https://corsproxy.io/?";
+const PROXY = "https://proxy.cors.dev/";
 
 document.querySelectorAll('.nav-item').forEach(item => {
   item.addEventListener('click', () => {
@@ -85,8 +85,8 @@ async function loadCalendars() {
   div.innerHTML = 'Loading…';
   homeDiv.innerHTML = 'Loading…';
   try {
-    const response = await fetch(PROXY + encodeURIComponent(ICS_URL));
-    if (!response.ok) throw new Error('Proxy failed');
+    const response = await fetch(PROXY + ICS_URL);
+    if (!response.ok) throw new Error('Proxy failed: ' + response.status);
     const text = await response.text();
     let all = [];
     text.split('BEGIN:VEVENT').slice(1).forEach(b => {
@@ -95,17 +95,12 @@ async function loadCalendars() {
       if (dt) all.push({summary: summary.trim(), dtstart: dt.substring(0,15)});
     });
     all.sort((a,b) => a.dtstart.localeCompare(b.dtstart));
-    const now = new Date();
-    const upcoming = all.filter(e => {
-      // rough filter: keep events that look recent or future
-      return true;
-    });
-    const html = upcoming.slice(0,20).map(e => `<div class="event-bar">${e.summary} <small>${e.dtstart}</small></div>`).join('') || 'No upcoming events';
+    const html = all.slice(0,25).map(e => `<div class="event-bar">${e.summary} <small>${e.dtstart}</small></div>`).join('') || 'No events found';
     div.innerHTML = html;
     homeDiv.innerHTML = html;
   } catch(e) {
     console.error(e);
-    div.innerHTML = 'Could not load calendar. Try refreshing in a minute.';
+    div.innerHTML = 'Could not load calendar. Try refreshing.';
     homeDiv.innerHTML = 'Calendar unavailable';
   }
 }
